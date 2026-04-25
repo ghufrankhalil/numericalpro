@@ -1,0 +1,175 @@
+/* --- Global Reset & Center Layout --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #000000;
+    color: #e0f2f1;
+    min-height: 100vh; /* Takes up full screen height */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Horizontal centering */
+    justify-content: center; /* Vertical centering */
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    color: #00e676;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(0, 230, 118, 0.6);
+    margin-bottom: 10px;
+}
+header h2{
+    color: #00e676;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(0, 230, 118, 0.6);
+    margin-bottom: 10px;
+}
+.matrix-grid {
+    display: grid;
+    gap: 10px;
+    margin: 20px auto;
+    justify-content: center;
+    background: #111;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.matrix-input {
+    width: 60px !important;
+    height: 40px;
+    margin: 0 !important;
+    padding: 5px !important;
+    font-size: 14px;
+    border-color: #004d40;
+}
+
+.matrix-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+}
+
+.calc-btn {
+    width: 200px;
+    background-color: #00e676 !important;
+}
+
+/* --- Centered Navigation Grid --- */
+#method-nav {
+    display: grid;
+    /* This creates a 4-column layout on desktop, and shrinks on mobile */
+    grid-template-columns: repeat(4, 220px); 
+    gap: 20px;
+    justify-content: center; /* Centers the grid items themselves */
+    width: 100%;
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 950px) {
+    #method-nav {
+        grid-template-columns: repeat(2, 220px);
+    }
+}
+
+@media (max-width: 500px) {
+    #method-nav {
+        grid-template-columns: 220px;
+    }
+}
+
+.nav-card {
+    background-color: #111;
+    color: #00c853;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 1px solid #004d40;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px; /* Uniform height */
+}
+
+.nav-card:hover {
+    background-color: #00c853;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 200, 83, 0.5);
+    transform: scale(1.05);
+}
+
+/* --- Section Styling --- */
+#calculator-container {
+    width: 100%;
+    max-width: 800px;
+    margin-top: 20px;
+}
+
+.method-section {
+    background-color: #0a0a0a;
+    padding: 40px;
+    border-radius: 12px;
+    border: 2px solid #00c853;
+    display: none;
+    box-shadow: 0 0 30px rgba(0, 200, 83, 0.1);
+}
+
+/* Helper to center content inside sections */
+.method-section h2, .method-section p {
+    text-align: center;
+}
+
+input {
+    display: block;
+    margin: 15px auto; /* Centers the inputs */
+    padding: 12px;
+    width: 80%;
+    background: #000;
+    border: 1px solid #00796b;
+    color: #00e676;
+    text-align: center;
+}
+
+button {
+    display: block;
+    margin: 20px auto; /* Centers the button */
+    background-color: #00c853;
+    color: #000;
+    border: none;
+    padding: 15px 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.matrix-grid {
+    display: grid;
+    gap: 10px;
+    margin: 20px auto;
+    justify-content: center;
+    padding: 15px;
+}
+
+.matrix-input {
+    width: 70px !important; /* Forces the width of the boxes */
+    text-align: center;
+    background: #000;
+    color: #00e676;
+    border: 1px solid #004d40;
+}

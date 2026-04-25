@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerical Methods Hub</title>
+
+    <!--  External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Math.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Numerical Methods Calculator</h1>
+    <h2>Choose your equation</h2>
+
+    <nav id="method-nav">
+        <div class="nav-card" onclick="showMethod('bisection')">Bisection</div>
+        <div class="nav-card" onclick="showMethod('false-position')">False Position</div>
+        <div class="nav-card" onclick="showMethod('fixed-point')">Fixed Point</div>
+        <div class="nav-card" onclick="showMethod('newton')">Newton</div>
+        <div class="nav-card" onclick="showMethod('gauss')">Gauss Elimination</div>
+        <div class="nav-card" onclick="showMethod('gauss-jordan')">Gauss Jordan</div>
+        <div class="nav-card" onclick="showMethod('lu')">LU Decomposition</div>
+        <div class="nav-card" onclick="showMethod('cramer')">Cramer</div>
+    </nav>
+</header>
+
+<main id="calculator-container">
+
+<!--  Bisection -->
+<section id="bisection" class="method-section">
+    <h2>Bisection Method</h2>
+    <input type="text" id="bis-func" placeholder="f(x) e.g. x^2 - 4">
+    <input type="number" id="bis-a" placeholder="Lower bound (xl)">
+    <input type="number" id="bis-b" placeholder="Upper bound (xu)">
+    <button onclick="calcBisection()">Calculate</button>
+    <div id="bis-result" class="result"></div>
+</section>
+
+<!--  False Position -->
+<section id="false-position" class="method-section">
+    <h2>False Position Method</h2>
+    <input type="text" id="fp-func" placeholder="f(x) e.g. x^3 - x - 1">
+    <input type="number" id="fp-a" placeholder="Lower bound (xl)">
+    <input type="number" id="fp-b" placeholder="Upper bound (xu)">
+    <button onclick="calcFalsePosition()">Calculate</button>
+    <div id="fp-result" class="result"></div>
+</section>
+
+<!--  Fixed Point -->
+<section id="fixed-point" class="method-section">
+    <h2>Simple Fixed Point</h2>
+    <input type="text" id="fx-func" placeholder="g(x) e.g. sqrt(x+1)">
+    <input type="number" id="fx-x0" placeholder="Initial guess">
+    <button onclick="calcFixedPoint()">Calculate</button>
+    <div id="fx-result" class="result"></div>
+</section>
+
+<!--  Newton -->
+<section id="newton" class="method-section">
+    <h2>Newton Method</h2>
+    <input type="text" id="nm-func" placeholder="f(x) e.g. x^2 - 2">
+    <input type="number" id="nm-x0" placeholder="Initial guess">
+    <button onclick="calcNewton()">Calculate</button>
+    <div id="nm-result" class="result"></div>
+</section>
+
+<!--  Gauss Elimination -->
+<section id="gauss" class="method-section">
+    <h2>Gauss Elimination</h2>
+
+    <div class="matrix-controls">
+        <input type="number" id="gauss-size" value="3" min="2" max="6">
+        <button onclick="generateMatrix('gauss')">Set Matrix</button>
+    </div>
+
+    <div id="gauss-input-area" class="matrix-grid"></div>
+
+    <button class="calc-btn" onclick="calcGauss()">Solve</button>
+    <div id="gauss-result" class="result"></div>
+</section>
+
+<!--  Gauss Jordan -->
+<section id="gauss-jordan" class="method-section">
+    <h2>Gauss Jordan</h2>
+
+    <div class="matrix-controls">
+        <input type="number" id="gj-size" value="3" min="2" max="6">
+        <button onclick="generateMatrix('gj')">Set Matrix</button>
+    </div>
+
+    <div id="gj-input-area" class="matrix-grid"></div>
+
+    <button class="calc-btn" onclick="calcGaussJordan()">Solve</button>
+    <div id="gj-result" class="result"></div>
+</section>
+
+<!--  LU -->
+<section id="lu" class="method-section">
+    <h2>LU Decomposition</h2>
+
+    <div class="matrix-controls">
+        <input type="number" id="lu-size" value="3" min="2" max="6">
+        <button onclick="generateMatrix('lu')">Set Matrix</button>
+    </div>
+
+    <div id="lu-input-area" class="matrix-grid"></div>
+
+    <button class="calc-btn" onclick="calcLU()">Decompose</button>
+    <div id="lu-result" class="result"></div>
+</section>
+
+<!--  Cramer -->
+<section id="cramer" class="method-section">
+    <h2>Cramer's Rule</h2>
+
+    <div class="matrix-controls">
+        <input type="number" id="cr-size" value="3" min="2" max="6">
+        <button onclick="generateMatrix('cr')">Set Matrix</button>
+    </div>
+
+    <div id="cr-input-area" class="matrix-grid"></div>
+
+    <button class="calc-btn" onclick="calcCramer()">Solve</button>
+    <div id="cr-result" class="result"></div>
+</section>
+
+</main>
+
+<!--  External JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
